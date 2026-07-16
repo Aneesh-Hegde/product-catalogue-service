@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catalogue-v1
+  labels:
+    app: product-catalogue
+    version: v1.0.0

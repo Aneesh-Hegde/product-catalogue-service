@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: product-catalogue-ingress
+  namespace: catalogue-v1-1
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /v1\.1(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: product-catalogue
+                port:
+                  number: 80
